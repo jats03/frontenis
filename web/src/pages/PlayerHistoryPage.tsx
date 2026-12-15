@@ -9,7 +9,7 @@ import { useAsync, useDocumentTitle } from '../hooks'
 import LoadingBlock from '../components/LoadingBlock'
 import PlayerName from '../components/PlayerName'
 
-type SortKey = 'classificationPoints' | 'won' | 'lost' | 'played' | 'winRate' | 'tantosDiff' | 'tantosFor' | 'name'
+type SortKey = 'winRate' | 'tantosDiff' | 'classificationPoints' | 'won' | 'lost' | 'played' | 'tantosFor' | 'name'
 
 const columns: { key: SortKey; label: string; title: string; opt?: boolean }[] = [
   { key: 'played', label: 'PJ', title: 'Partidos jugados' },
@@ -24,7 +24,7 @@ const columns: { key: SortKey; label: string; title: string; opt?: boolean }[] =
 export default function PlayerHistoryPage() {
   useDocumentTitle('Histórico de jugadores')
   const [filter, setFilter, query] = useHistoryFilter()
-  const [sort, setSort] = useState<SortKey>('classificationPoints')
+  const [sort, setSort] = useState<SortKey>('winRate')
   const [desc, setDesc] = useState(true)
   const { data, error, loading } = useAsync(() => api.players.history(filter), [query])
 
